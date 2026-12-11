@@ -1,6 +1,6 @@
 /* AuraGlow service worker — offline support & fast repeat visits.
    Bump VERSION whenever you change files so customers get the update. */
-const VERSION = "auraglow-v3";
+const VERSION = "auraglow-v4";
 const CORE = [
   "./", "index.html", "shop.html", "product.html", "cart.html", "checkout.html", "wishlist.html",
   "about.html", "contact.html", "help.html", "track.html", "verify.html",
