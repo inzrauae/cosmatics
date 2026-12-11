@@ -53,4 +53,14 @@ $PHP artisan config:cache
 $PHP artisan route:cache
 $PHP artisan view:cache
 
+# If the website files were COPIED into ~/public_html (document root can't be changed and
+# a symlink isn't allowed), copy the updated files there too. Uploaded product photos are kept.
+WEB="$HOME/public_html"
+if [ -d "$WEB" ] && [ ! -L "$WEB" ] && [ -f "$WEB/index.php" ] && grep -q "cosmatics/backend" "$WEB/index.php"; then
+  echo "==> Copying website files to $WEB"
+  mkdir -p "$WEB/images/products"
+  ( cd public && find . -path ./images/products -prune -o -type f -print | while read -r f; do
+      mkdir -p "$WEB/$(dirname "$f")"; cp -p "$f" "$WEB/$f"; done )
+fi
+
 echo "==> Done. Site updated."
