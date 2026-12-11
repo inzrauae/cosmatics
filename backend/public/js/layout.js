@@ -271,7 +271,7 @@ function footerHTML() {
       <span class="pay-badge">Bank Transfer</span>
       <span class="pay-secure">${icon("lock")} Secure checkout</span>
     </div>
-    <div class="footer-bar">© ${new Date().getFullYear()} ${STORE.name}. All Rights Reserved.${STORE.business.brNumber ? ` <span class="sep">|</span> Reg. No. ${esc(STORE.business.brNumber)}` : ""}${STORE.business.since ? ` <span class="sep">|</span> Since ${esc(STORE.business.since)}` : ""} <span class="sep">|</span> ${STORE.domain}</div>
+    <div class="footer-bar">© ${new Date().getFullYear()} ${STORE.name}. All Rights Reserved.${STORE.business.brNumber ? ` <span class="sep">|</span> Reg. No. ${esc(STORE.business.brNumber)}` : ""}${STORE.business.since ? ` <span class="sep">|</span> Since ${esc(STORE.business.since)}` : ""} <span class="sep">|</span> ${STORE.domain}<span class="footer-credit">Web development by <a href="https://webdevelopment.lk/" target="_blank" rel="noopener">webdevelopment.lk</a></span></div>
   </footer>
 
   <a class="wa-float" href="${waLink("Hi AuraGlow! I have a question about a product.")}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
