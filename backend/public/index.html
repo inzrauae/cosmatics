@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AuraGlow Cosmetics By Dasi | 100% Authentic Skincare in Sri Lanka</title>
+  <meta name="description" content="Shop 100% authentic skincare and body care from CeraVe, The Ordinary, Garnier and more. Island-wide delivery and Cash on Delivery across Sri Lanka." />
+  <meta property="og:title" content="AuraGlow Cosmetics By Dasi" />
+  <meta property="og:description" content="Authentic Beauty, Delivered to You." />
+  <meta property="og:image" content="images/ordinary-alpha-arbutin.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='22' fill='none' stroke='%238a9a6a' stroke-width='10' stroke-dasharray='1.1 3.5'/%3E%3Ccircle cx='30' cy='30' r='10' fill='%23c98a6c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#4b5b33" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AuraGlow" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mobile.css" />
+</head>
+<body data-nav="home">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow"><svg><use href="#i-shield"/></svg> 100% Authentic · Sri Lanka</span>
+          <h1>Unveil Your<br/>Natural<br/>Radiance</h1>
+          <span class="swash" aria-hidden="true"></span>
+          <p class="hero-sub">Pure Skincare, Effortless Glow</p>
+          <div class="hero-ctas">
+            <a href="shop.html" class="btn btn-green btn-lg">Shop the Collection <svg><use href="#i-arrow"/></svg></a>
+            <a href="about.html#authenticity" class="arrow-link">Our authenticity promise <svg><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="hero-proof">
+            <span><svg><use href="#i-truck"/></svg> Island-wide delivery</span>
+            <span><svg><use href="#i-cash"/></svg> Cash on Delivery</span>
+            <span><svg><use href="#i-return"/></svg> Easy returns</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Trust strip -->
+    <section class="trust-strip" aria-label="Why shop with us">
+      <div class="container trust-grid">
+        <div class="trust-item"><svg><use href="#i-shield"/></svg><div><strong>100% Authentic</strong><span>Genuine products only</span></div></div>
+        <div class="trust-item"><svg><use href="#i-truck"/></svg><div><strong>Fast Delivery</strong><span id="trustDelivery"></span></div></div>
+        <div class="trust-item"><svg><use href="#i-cash"/></svg><div><strong>Cash on Delivery</strong><span>Pay when you receive</span></div></div>
+        <div class="trust-item"><svg><use href="#i-return"/></svg><div><strong>Easy Returns</strong><span>Damaged or wrong item? We fix it</span></div></div>
+      </div>
+    </section>
+
+    <!-- Stats (only shows once real numbers are set in js/data.js) -->
+    <div class="container" id="statsWrap"></div>
+
+    <!-- Categories -->
+    <section class="section">
+      <div class="container">
+        <div class="script-title">
+          <span class="rule"></span><svg class="sprig flip"><use href="#sprig"/></svg>
+          <h2>Shop by Category</h2>
+          <svg class="sprig"><use href="#sprig"/></svg><span class="rule"></span>
+        </div>
+        <p class="section-sub">Find the right products for your skin — every one 100% original.</p>
+        <div class="cat-grid">
+          <a href="shop.html?cat=moisturiser" class="cat-card"><img src="images/cerave-moisturising-cream.jpg" alt="" /><span class="pill">Skincare <svg><use href="#i-arrow"/></svg></span></a>
+          <a href="shop.html?cat=serum" class="cat-card"><img src="images/ordinary-niacinamide.jpg" alt="" /><span class="pill">Serums <svg><use href="#i-arrow"/></svg></span></a>
+          <a href="shop.html?cat=body" class="cat-card"><img src="images/garnier-vitamin-c-lotion.jpg" alt="" /><span class="pill">Body Care <svg><use href="#i-arrow"/></svg></span></a>
+          <a href="shop.html?cat=lip" class="cat-card"><img src="images/ordinary-lip-balm.jpg" alt="" /><span class="pill">Lip Care <svg><use href="#i-arrow"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bestsellers -->
+    <section class="section" style="padding-top:10px">
+      <div class="container">
+        <div class="serif-title"><span class="rule"></span><h2>Your Daily Dose of Radiance</h2><span class="rule"></span></div>
+        <p class="section-sub">Our most-loved products, chosen by customers across Sri Lanka.</p>
+        <div class="product-grid" id="homeGrid"></div>
+        <div class="section-foot"><a href="shop.html" class="btn btn-outline">View All Products <svg><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </section>
+
+    <!-- How ordering works -->
+    <section class="section how">
+      <div class="container">
+        <div class="serif-title"><span class="rule"></span><h2>How Ordering Works</h2><span class="rule"></span></div>
+        <p class="section-sub">Simple, safe and personal — no advance payment needed.</p>
+        <div id="howSteps"></div>
+        <div class="section-foot how-ctas">
+          <a href="shop.html" class="btn btn-green">Start Shopping <svg><use href="#i-arrow"/></svg></a>
+          <a href="#" class="btn btn-wa" id="howWa"><svg><use href="#i-whatsapp"/></svg> Order on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Routine -->
+    <section class="section routine">
+      <div class="container">
+        <div class="script-title"><span class="rule"></span><h2>Build Your Routine</h2><span class="rule"></span></div>
+        <p class="section-sub">Three simple steps to healthy, glowing skin. Not sure where to start? <a class="arrow-link" href="contact.html">Ask us</a></p>
+        <div class="routine-grid">
+          <a href="shop.html?cat=cleanser" class="routine-step">
+            <img src="images/cerave-foaming-cleanser.jpg" alt="CeraVe Foaming Cleanser" loading="lazy" />
+            <div><span class="num">Step 01</span><h3>Cleanse</h3><p>Remove oil, dirt and sunscreen without stripping your skin barrier.</p><span class="arrow-link">Shop cleansers <svg><use href="#i-arrow"/></svg></span></div>
+          </a>
+          <a href="shop.html?cat=serum" class="routine-step">
+            <img src="images/ordinary-alpha-arbutin.jpg" alt="The Ordinary Alpha Arbutin serum" loading="lazy" />
+            <div><span class="num">Step 02</span><h3>Treat</h3><p>Target dark spots, blemishes or texture with a concentrated serum.</p><span class="arrow-link">Shop serums <svg><use href="#i-arrow"/></svg></span></div>
+          </a>
+          <a href="shop.html?cat=moisturiser" class="routine-step">
+            <img src="images/cerave-moisturising-cream.jpg" alt="CeraVe Moisturising Cream" loading="lazy" />
+            <div><span class="num">Step 03</span><h3>Moisturise</h3><p>Lock in hydration and keep your skin soft, smooth and protected.</p><span class="arrow-link">Shop moisturisers <svg><use href="#i-arrow"/></svg></span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authenticity -->
+    <section class="promo">
+      <div class="container promo-inner">
+        <div class="promo-visual">
+          <img class="promo-img promo-img-a" src="images/lafresh-gold-scrub.jpg" alt="La'Fresh Gold Deep Exfoliating Scrub" loading="lazy" />
+          <img class="promo-img promo-img-b" src="images/ordinary-glycolic-toner.jpg" alt="The Ordinary Glycolic Acid 7% Exfoliating Toner" loading="lazy" />
+        </div>
+        <div class="promo-copy">
+          <h2>Original Products</h2>
+          <span class="swash" aria-hidden="true"></span>
+          <p>Discover authentic skincare and body care at AuraGlow.</p>
+          <ul class="check-list">
+            <li><svg><use href="#i-check"/></svg> Sourced from trusted, authorised suppliers</li>
+            <li><svg><use href="#i-check"/></svg> Sealed packaging with batch &amp; expiry checked</li>
+            <li><svg><use href="#i-check"/></svg> Stored away from heat and direct sunlight</li>
+          </ul>
+          <a href="about.html#authenticity" class="btn btn-green">How we guarantee authenticity <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guarantees -->
+    <section class="section">
+      <div class="container">
+        <div class="script-title"><span class="rule"></span><h2>Our Promise to You</h2><span class="rule"></span></div>
+        <p class="section-sub">Shopping online should feel safe. Here's what we guarantee on every order.</p>
+        <div id="guarantees"></div>
+        <div class="verify-cta">
+          <div><svg><use href="#i-shield"/></svg><p><strong>Unsure if a product is genuine?</strong> Send us a photo — we'll check it for free, even if you didn't buy it from us.</p></div>
+          <a href="verify.html" class="btn btn-outline">Authenticity Check <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brands -->
+    <section class="section">
+      <div class="container">
+        <div class="serif-title"><span class="rule"></span><h2>Shop by Brand</h2><span class="rule"></span></div>
+        <p class="section-sub">Dermatologist-developed and much-loved brands, all in one place.</p>
+        <div class="brand-row" id="brandRow"></div>
+      </div>
+    </section>
+
+    <!-- Testimonials (hidden until real ones are added in Admin → Testimonials) -->
+    <section class="section routine" id="testiSection">
+      <div class="container">
+        <div class="script-title"><span class="rule"></span><h2>Loved by Our Customers</h2><span class="rule"></span></div>
+        <p class="section-sub">Real words from real AuraGlow customers.</p>
+        <div class="testi-grid" id="testiGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    document.getElementById("trustDelivery").textContent = STORE.deliveryDays + ", island-wide";
+    document.getElementById("statsWrap").innerHTML = statsHTML();
+    document.getElementById("howSteps").innerHTML = howToOrderHTML();
+    document.getElementById("guarantees").innerHTML = guaranteesHTML();
+    document.getElementById("howWa").href = waLink("Hi AuraGlow! I'd like to place an order.");
+    document.getElementById("homeGrid").innerHTML = PRODUCTS.slice(0, 8).map(productCard).join("");
+    const brands = [...new Set(PRODUCTS.map((p) => p.brand))];
+    document.getElementById("brandRow").innerHTML = brands.map((b) => {
+      const n = PRODUCTS.filter((p) => p.brand === b).length;
+      return `<a class="brand-tile" href="shop.html?brand=${encodeURIComponent(b)}"><span>${esc(b)}<small>${n} product${n > 1 ? "s" : ""}</small></span></a>`;
+    }).join("");
+    if (!TESTIMONIALS.length) document.getElementById("testiSection").hidden = true;
+    const star = '<svg><use href="#i-star"/></svg>';
+    document.getElementById("testiGrid").innerHTML = TESTIMONIALS.map((t) => `
+      <figure class="testi"><svg><use href="#i-quote"/></svg>
+        <div class="stars" aria-label="5 out of 5 stars">${star.repeat(5)}</div>
+        <p>${esc(t.text)}</p>
+        <footer>${esc(t.name)} <span>· ${esc(t.city)}</span></footer>
+      </figure>`).join("");
+  </script>
+  <script src="js/mobile.js"></script>
+</body>
+</html>

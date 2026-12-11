@@ -1,0 +1,381 @@
+{
+  "promoCodes": {
+    "WELCOME10": 10
+  },
+  "categories": {
+    "skincare": {
+      "label": "Skincare",
+      "desc": "Cleansers, serums, toners and moisturisers for every skin type."
+    },
+    "cleanser": {
+      "label": "Cleansers",
+      "desc": "Gentle, barrier-friendly cleansers to start your routine."
+    },
+    "serum": {
+      "label": "Serums & Toners",
+      "desc": "Targeted actives for dark spots, blemishes and texture."
+    },
+    "moisturiser": {
+      "label": "Moisturisers & Eye",
+      "desc": "Hydration that locks in moisture and supports your skin barrier."
+    },
+    "body": {
+      "label": "Body Care",
+      "desc": "Brightening lotions and scrubs for soft, glowing skin."
+    },
+    "lip": {
+      "label": "Lip Care",
+      "desc": "Nourishing balms for smooth, comfortable lips."
+    }
+  },
+  "products": [
+    {
+      "id": "cerave-moisturising-cream",
+      "brand": "CeraVe",
+      "name": "Moisturising Cream",
+      "size": "340 g",
+      "short": "Rich, non-greasy daily cream for dry to very dry skin.",
+      "price": 7950,
+      "compareAt": null,
+      "stock": 24,
+      "tag": "Bestseller",
+      "images": [
+        "images/cerave-moisturising-cream.jpg"
+      ],
+      "cat": [
+        "skincare",
+        "moisturiser"
+      ],
+      "skin": [
+        "Dry",
+        "Very dry",
+        "Sensitive"
+      ],
+      "benefits": [
+        "Helps restore the protective skin barrier",
+        "Long-lasting hydration",
+        "Fragrance-free, non-comedogenic"
+      ],
+      "description": "Developed with dermatologists, CeraVe Moisturising Cream combines three essential ceramides with hyaluronic acid to help restore and maintain the skin's natural barrier. Its rich yet fast-absorbing texture suits both face and body, and is gentle enough for sensitive skin.",
+      "howTo": "Apply liberally to face and body as often as needed, or as directed by a physician. Ideal after cleansing, morning and night.",
+      "ingredients": [
+        "Ceramides 1, 3 & 6-II",
+        "Hyaluronic acid",
+        "MVE® controlled-release technology"
+      ]
+    },
+    {
+      "id": "ordinary-niacinamide",
+      "brand": "The Ordinary",
+      "name": "Niacinamide 10% + Zinc 1%",
+      "size": "30 ml",
+      "short": "High-strength vitamin and mineral blemish formula.",
+      "price": 3950,
+      "compareAt": null,
+      "stock": 30,
+      "tag": "Bestseller",
+      "images": [
+        "images/ordinary-niacinamide.jpg"
+      ],
+      "cat": [
+        "skincare",
+        "serum"
+      ],
+      "skin": [
+        "Oily",
+        "Combination",
+        "Blemish-prone"
+      ],
+      "benefits": [
+        "Visibly reduces the look of blemishes",
+        "Helps balance visible sebum",
+        "Refines the look of pores"
+      ],
+      "description": "A lightweight, water-based serum with a high concentration of niacinamide (vitamin B3) and zinc PCA. It targets the appearance of blemishes and congestion while helping to balance visible oil activity for a smoother, clearer-looking complexion.",
+      "howTo": "Apply a few drops to the entire face morning and evening before heavier creams. Avoid using in the same routine as pure vitamin C (L-ascorbic acid).",
+      "ingredients": [
+        "Niacinamide 10%",
+        "Zinc PCA 1%"
+      ]
+    },
+    {
+      "id": "cerave-foaming-cleanser",
+      "brand": "CeraVe",
+      "name": "Foaming Cleanser",
+      "size": "236 ml",
+      "short": "Removes oil and impurities without disrupting the skin barrier.",
+      "price": 5450,
+      "compareAt": null,
+      "stock": 18,
+      "images": [
+        "images/cerave-foaming-cleanser.jpg"
+      ],
+      "cat": [
+        "skincare",
+        "cleanser"
+      ],
+      "skin": [
+        "Normal",
+        "Oily",
+        "Combination"
+      ],
+      "benefits": [
+        "Cleanses and removes excess oil",
+        "Leaves skin feeling clean, not tight",
+        "Fragrance-free"
+      ],
+      "description": "A refreshing gel-to-foam cleanser for normal to oily skin. Formulated with three essential ceramides, niacinamide and hyaluronic acid, it lifts away dirt, oil and makeup while helping maintain the skin's protective barrier.",
+      "howTo": "Wet skin with lukewarm water. Massage a small amount onto skin in a gentle circular motion, then rinse. Use morning and night.",
+      "ingredients": [
+        "Ceramides 1, 3 & 6-II",
+        "Niacinamide",
+        "Hyaluronic acid"
+      ]
+    },
+    {
+      "id": "ordinary-alpha-arbutin",
+      "brand": "The Ordinary",
+      "name": "Alpha Arbutin 2% + HA",
+      "size": "30 ml",
+      "short": "Concentrated serum targeting dark spots and uneven tone.",
+      "price": 4450,
+      "compareAt": null,
+      "stock": 15,
+      "images": [
+        "images/ordinary-alpha-arbutin.jpg"
+      ],
+      "cat": [
+        "skincare",
+        "serum"
+      ],
+      "skin": [
+        "All skin types",
+        "Uneven tone"
+      ],
+      "benefits": [
+        "Reduces the look of dark spots",
+        "Promotes a more even-looking tone",
+        "Hydrating hyaluronic acid base"
+      ],
+      "description": "A high-strength serum with 2% alpha arbutin, enhanced with hyaluronic acid, to visibly reduce the appearance of dark spots and hyperpigmentation over time for a brighter, more even complexion.",
+      "howTo": "Apply a few drops to the face morning and evening before creams. Always follow with sunscreen during the day.",
+      "ingredients": [
+        "Alpha arbutin 2%",
+        "Hyaluronic acid"
+      ]
+    },
+    {
+      "id": "dr-rashel-24k-gold-serum",
+      "brand": "Dr.Rashel",
+      "name": "24K Gold Primer Serum",
+      "size": "100 ml",
+      "short": "Radiance and anti-ageing primer serum with gold flakes.",
+      "price": 3450,
+      "compareAt": null,
+      "stock": 4,
+      "tag": "New",
+      "images": [
+        "images/dr-rashel-24k-gold-serum.jpg"
+      ],
+      "cat": [
+        "skincare",
+        "serum"
+      ],
+      "skin": [
+        "All skin types",
+        "Dull skin"
+      ],
+      "benefits": [
+        "Instantly luminous finish",
+        "Smooth base for makeup",
+        "Lightweight, fast-absorbing"
+      ],
+      "description": "A luxurious primer serum infused with 24K gold flakes for an instant radiant glow. Use it as the final step of your skincare or as a smoothing base before foundation for a luminous, even-looking finish.",
+      "howTo": "After cleansing and toning, apply 2–3 drops to the face and neck. Gently pat until absorbed. Use alone or under makeup.",
+      "ingredients": [
+        "24K gold flakes",
+        "Hydrating humectants"
+      ]
+    },
+    {
+      "id": "ordinary-glycolic-toner",
+      "brand": "The Ordinary",
+      "name": "Glycolic Acid 7% Toner",
+      "size": "100 ml",
+      "short": "Daily exfoliating AHA toner for texture and radiance.",
+      "price": 4250,
+      "compareAt": null,
+      "stock": 20,
+      "images": [
+        "images/ordinary-glycolic-toner.jpg"
+      ],
+      "cat": [
+        "skincare",
+        "serum"
+      ],
+      "skin": [
+        "Normal",
+        "Oily",
+        "Dull skin"
+      ],
+      "benefits": [
+        "Gently exfoliates for smoother texture",
+        "Improves the look of radiance",
+        "Helps clarify the look of skin"
+      ],
+      "description": "An exfoliating toning solution with 7% glycolic acid, the smallest alpha hydroxy acid, to gently resurface and improve the appearance of skin texture and luminosity. Formulated with amino acids, aloe vera and ginseng for added comfort.",
+      "howTo": "Use once daily in the evening. Saturate a cotton pad and sweep across face and neck, avoiding the eye area. Do not rinse. Use sunscreen daily.",
+      "ingredients": [
+        "Glycolic acid 7%",
+        "Amino acids",
+        "Aloe vera",
+        "Ginseng root"
+      ]
+    },
+    {
+      "id": "cerave-eye-repair-cream",
+      "brand": "CeraVe",
+      "name": "Eye Repair Cream",
+      "size": "14.2 g",
+      "short": "Reduces the look of dark circles and puffiness.",
+      "price": 4850,
+      "compareAt": null,
+      "stock": 12,
+      "images": [
+        "images/cerave-eye-repair-cream.jpg"
+      ],
+      "cat": [
+        "skincare",
+        "moisturiser"
+      ],
+      "skin": [
+        "All skin types",
+        "Sensitive"
+      ],
+      "benefits": [
+        "Reduces the look of dark circles",
+        "Helps reduce visible puffiness",
+        "Restores the skin barrier"
+      ],
+      "description": "A lightweight, ophthalmologist-tested eye cream with three essential ceramides, hyaluronic acid and marine & botanical complex to visibly reduce dark circles and puffiness while moisturising the delicate under-eye area.",
+      "howTo": "Gently pat a small amount around the eye area morning and night until absorbed.",
+      "ingredients": [
+        "Ceramides 1, 3 & 6-II",
+        "Hyaluronic acid",
+        "Niacinamide"
+      ]
+    },
+    {
+      "id": "garnier-vitamin-c-lotion",
+      "brand": "Garnier",
+      "name": "Bright Complete Vitamin C Body Serum Lotion",
+      "size": "400 ml",
+      "short": "Brightening body lotion with vitamin C and lemon.",
+      "price": 2850,
+      "compareAt": null,
+      "stock": 26,
+      "images": [
+        "images/garnier-vitamin-c-lotion.jpg"
+      ],
+      "cat": [
+        "body"
+      ],
+      "skin": [
+        "All skin types"
+      ],
+      "benefits": [
+        "Visibly brighter, even-toned skin",
+        "Lightweight, non-sticky texture",
+        "Daily hydration with UV filter"
+      ],
+      "description": "Garnier Skin Naturals Bright Complete Vitamin C Body Serum Lotion combines vitamin C with lemon extract in a light serum-lotion texture that absorbs quickly to leave skin hydrated, smoother and visibly brighter.",
+      "howTo": "Apply generously all over the body after bathing. Use daily for best results.",
+      "ingredients": [
+        "Vitamin C",
+        "Lemon extract",
+        "Glycerin"
+      ]
+    },
+    {
+      "id": "lafresh-gold-scrub",
+      "brand": "La'Fresh",
+      "name": "Gold Deep Exfoliating Scrub",
+      "size": "500 ml",
+      "short": "Face & body scrub with collagen and vitamin E.",
+      "price": 2950,
+      "compareAt": null,
+      "stock": 9,
+      "images": [
+        "images/lafresh-gold-scrub.jpg"
+      ],
+      "cat": [
+        "body"
+      ],
+      "skin": [
+        "Normal",
+        "Dry",
+        "Dull skin"
+      ],
+      "benefits": [
+        "Buffs away dull, dry skin",
+        "Leaves skin soft and smooth",
+        "Shimmering gold finish"
+      ],
+      "description": "A deep exfoliating gold scrub enriched with collagen and vitamin E. Fine exfoliating particles polish away dead skin cells to reveal softer, smoother and more radiant-looking skin.",
+      "howTo": "Apply to damp skin and massage in gentle circular motions, focusing on rough areas. Rinse thoroughly. Use 2–3 times a week.",
+      "ingredients": [
+        "Collagen",
+        "Vitamin E",
+        "Exfoliating particles"
+      ]
+    },
+    {
+      "id": "ordinary-lip-balm",
+      "brand": "The Ordinary",
+      "name": "Squalane + Amino Acids Lip Balm",
+      "size": "15 ml",
+      "short": "Nourishing balm for soft, hydrated lips.",
+      "price": 3250,
+      "compareAt": null,
+      "stock": 14,
+      "tag": "New",
+      "images": [
+        "images/ordinary-lip-balm.jpg"
+      ],
+      "cat": [
+        "lip"
+      ],
+      "skin": [
+        "All skin types"
+      ],
+      "benefits": [
+        "Instantly softens and hydrates",
+        "Helps prevent moisture loss",
+        "Lightweight, non-sticky feel"
+      ],
+      "description": "A cushiony lip balm with plant-derived squalane and amino acids that helps keep lips hydrated, smooth and comfortable throughout the day.",
+      "howTo": "Apply to lips as needed throughout the day and before bed.",
+      "ingredients": [
+        "Squalane",
+        "Amino acids"
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Customer name",
+      "city": "Colombo",
+      "text": "Replace this with a real review from one of your customers — what they bought and what they loved about ordering from AuraGlow."
+    },
+    {
+      "name": "Customer name",
+      "city": "Kandy",
+      "text": "A second real customer review goes here. Short, specific quotes about authenticity, packaging or delivery speed build the most trust."
+    },
+    {
+      "name": "Customer name",
+      "city": "Galle",
+      "text": "A third real customer review goes here. You can paste reviews from your Facebook, Instagram or WhatsApp customers."
+    }
+  ]
+}

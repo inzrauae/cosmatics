@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Your Bag | AuraGlow Cosmetics By Dasi</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='22' fill='none' stroke='%238a9a6a' stroke-width='10' stroke-dasharray='1.1 3.5'/%3E%3Ccircle cx='30' cy='30' r='10' fill='%23c98a6c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#4b5b33" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AuraGlow" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mobile.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Your Bag</span></nav>
+        <h1>Your Bag</h1>
+      </div>
+    </section>
+    <div class="container section-tight" id="cartRoot"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    (() => {
+      function render() {
+        const lines = Cart.lines(), t = Cart.totals();
+        if (!lines.length) {
+          $("#cartRoot").innerHTML = `<div class="empty-state" style="margin-bottom:70px"><h3>Your bag is empty</h3>
+            <p>Looks like you haven't added anything yet. Explore our authentic skincare collection.</p>
+            <a class="btn btn-green" href="shop.html">Start Shopping ${icon("arrow")}</a></div>`;
+          return;
+        }
+        $("#cartRoot").innerHTML = `
+        <div class="cart-layout">
+          <div>
+            ${shipMeter(t.subtotal - t.discount)}
+            <div class="cart-table">
+              ${lines.map(({ p, qty }) => `
+              <div class="cart-row">
+                <a href="product.html?id=${p.id}"><img src="${p.images[0]}" alt="${esc(fullName(p))}" /></a>
+                <div><a class="line-name" href="product.html?id=${p.id}">${esc(fullName(p))}</a>
+                  <span class="unit">${esc(p.size)} · ${fmt(p.price)} each</span></div>
+                ${qtyStepper(p.id, qty)}
+                <span class="row-total">${fmt(p.price * qty)}</span>
+                <button class="line-remove" data-remove="${p.id}" aria-label="Remove ${esc(fullName(p))}">${icon("trash")}</button>
+              </div>`).join("")}
+            </div>
+            <a href="shop.html" class="arrow-link" style="margin-top:20px">← Continue shopping</a>
+          </div>
+          <aside class="summary">
+            <h2>Order Summary</h2>
+            <div class="sum-row"><span>Subtotal (${Cart.count()} item${Cart.count() > 1 ? "s" : ""})</span><strong>${fmt(t.subtotal)}</strong></div>
+            ${t.discount ? `<div class="sum-row disc"><span>Discount (${t.promo} −${t.pct}%)</span><strong>− ${fmt(t.discount)}</strong></div>` : ""}
+            <div class="sum-row"><span>Delivery</span><strong>${t.shipping ? fmt(t.shipping) : "Free"}</strong></div>
+            <div class="sum-row total"><span>Total</span><strong>${fmt(t.total)}</strong></div>
+            <form class="promo-form" id="promoForm">
+              <input id="promoInput" placeholder="Promo code" aria-label="Promo code" value="${t.promo || ""}" />
+              <button class="btn btn-light btn-sm" type="submit">Apply</button>
+            </form>
+            <p class="promo-msg" id="promoMsg"></p>
+            <a href="checkout.html" class="btn btn-green btn-block btn-lg">${icon("lock")} Proceed to Checkout</a>
+            <a class="btn btn-wa btn-block" target="_blank" rel="noopener" href="${waLink("Hi AuraGlow! I'd like to order:\n" + lines.map(({ p, qty }) => `• ${fullName(p)} (${p.size}) × ${qty}`).join("\n") + `\nTotal: ${fmt(t.total)}`)}">${icon("whatsapp")} Order via WhatsApp</a>
+            <p class="secure-note">${icon("shield")} 100% authentic · Cash on Delivery available</p>
+          </aside>
+        </div>`;
+        $("#promoForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const code = $("#promoInput").value.trim().toUpperCase();
+          if (STORE.promoCodes[code]) { store.set("ag-promo", code); render(); renderDrawer(); setTimeout(() => { $("#promoMsg").className = "promo-msg ok"; $("#promoMsg").textContent = `Code ${code} applied — ${STORE.promoCodes[code]}% off`; }); }
+          else { $("#promoMsg").className = "promo-msg bad"; $("#promoMsg").textContent = "That code isn't valid."; }
+        });
+      }
+      document.addEventListener("cart:change", render);
+      render();
+    })();
+  </script>
+  <script src="js/mobile.js"></script>
+</body>
+</html>

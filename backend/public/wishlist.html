@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Wishlist | AuraGlow Cosmetics By Dasi</title>
+  <meta name="description" content="Your saved AuraGlow products." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='22' fill='none' stroke='%238a9a6a' stroke-width='10' stroke-dasharray='1.1 3.5'/%3E%3Ccircle cx='30' cy='30' r='10' fill='%23c98a6c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#4b5b33" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AuraGlow" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mobile.css" />
+</head>
+<body data-nav="">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Wishlist</span></nav>
+        <h1>Your Wishlist</h1>
+        <p>Products you've saved for later.</p>
+      </div>
+    </section>
+
+    <div class="container section">
+      <div class="product-grid" id="wishGrid"></div>
+      <div class="empty-state" id="wishEmpty" hidden>
+        <h3>Your wishlist is empty</h3>
+        <p>Tap the heart on any product to save it here.</p>
+        <a class="btn btn-green" href="shop.html">Explore Products</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    function renderWish() {
+      const list = Wish.ids().map(getProduct).filter(Boolean);
+      $("#wishGrid").innerHTML = list.map(productCard).join("");
+      $("#wishEmpty").hidden = list.length > 0;
+    }
+    document.addEventListener("wish:change", renderWish);
+    renderWish();
+  </script>
+  <script src="js/mobile.js"></script>
+</body>
+</html>

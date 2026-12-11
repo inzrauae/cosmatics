@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Track Your Order | AuraGlow Cosmetics By Dasi</title>
+  <meta name="description" content="Check the status of your AuraGlow order." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='22' fill='none' stroke='%238a9a6a' stroke-width='10' stroke-dasharray='1.1 3.5'/%3E%3Ccircle cx='30' cy='30' r='10' fill='%23c98a6c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#4b5b33" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AuraGlow" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mobile.css" />
+</head>
+<body data-nav="">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Track Order</span></nav>
+        <h1>Track Your Order</h1>
+        <p>Enter your order number and mobile number to see the latest status of your order.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container track-wrap">
+        <form class="track-form" id="trackForm">
+          <div class="field"><label for="tNo">Order number</label><input id="tNo" placeholder="e.g. AG123456" required autocomplete="off" /></div>
+          <div class="field"><label for="tPhone">Mobile number used for the order</label><input id="tPhone" type="tel" placeholder="07X XXX XXXX" required autocomplete="tel" /></div>
+          <button class="btn btn-green btn-lg" type="submit">Track Order</button>
+        </form>
+        <div id="trackResult"></div>
+        <p class="muted track-help">Can't find your order number? It's in the WhatsApp message you sent us when ordering — or just <a class="arrow-link" id="trackHelpWa" target="_blank" rel="noopener">message us</a> with your name and phone number.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    const STAGES = ["placed", "confirmed", "packed", "shipped", "delivered"];
+    const LABELS = { placed: "Order placed", confirmed: "Confirmed", packed: "Packed", shipped: "With courier", delivered: "Delivered" };
+    const when = (iso) => new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+    $("#trackHelpWa").href = waLink("Hi AuraGlow! I'd like an update on my order. My name is ");
+
+    async function show(no, phone) {
+      no = no.trim().toUpperCase();
+      const ask = `<a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(`Hi AuraGlow! Could I get an update on order ${no}?`)}">${icon("whatsapp")} Ask for a live update</a>`;
+      $("#trackResult").innerHTML = `<div class="track-card"><p class="muted">Looking up order ${esc(no)}…</p></div>`;
+      let o;
+      try {
+        ({ order: o } = await api(`orders/${encodeURIComponent(no)}?phone=${encodeURIComponent(phone.trim())}`));
+      } catch (err) {
+        $("#trackResult").innerHTML = `<div class="track-card"><h2>Order ${esc(no)}</h2>
+          <p>${err.status === 404 ? "We couldn't find an order with that number and mobile number. Please check both and try again." : esc(err.message)}</p>
+          <p>Ordered on WhatsApp, or still stuck? Message us and we'll send you the latest status.</p>${ask}</div>`;
+        return;
+      }
+      const hist = Object.fromEntries(o.history.map((h) => [h.status, h]));
+      const notes = o.history.filter((h) => h.note);
+      const cancelled = o.status === "cancelled";
+      const reached = STAGES.indexOf(o.status);
+      $("#trackResult").innerHTML = `<div class="track-card">
+        <h2>Order ${esc(o.no)}</h2>
+        <p class="muted">Placed ${new Date(o.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} · ${o.items.reduce((a, i) => a + i.qty, 0)} item(s) · ${fmt(o.totals.total)} · ${esc(o.payment)}</p>
+        ${cancelled ? `<p><strong>This order has been cancelled.</strong>${hist.cancelled ? ` (${when(hist.cancelled.at)})` : ""} If you didn't expect this, please message us.</p>` : `
+        <ol class="timeline">${STAGES.map((s, i) => {
+          const done = i <= reached;
+          return `<li class="${done ? "done" : ""}"><b>${done ? icon("check") : i + 1}</b><span>${LABELS[s]}${hist[s] ? `<small>${when(hist[s].at)}</small>` : ""}</span></li>`;
+        }).join("")}</ol>`}
+        ${o.status === "shipped" && (o.courier || o.trackingNo) ? `<p>${icon("truck")} ${o.courier ? `Courier: <strong>${esc(o.courier)}</strong>` : ""}${o.trackingNo ? ` · Tracking no: <strong>${esc(o.trackingNo)}</strong>` : ""}</p>` : ""}
+        ${notes.map((h) => `<p class="muted">${icon("chat")} ${esc(h.note)} <small>(${when(h.at)})</small></p>`).join("")}
+        ${o.status !== "delivered" && !cancelled ? `<p>Have a question about your delivery? Message us with your order number.</p>${ask}` : ""}
+        <div class="track-items">${o.items.map((i) => `<div><span>${esc(i.name)} (${esc(i.size)}) × ${i.qty}</span><strong>${fmt(i.price * i.qty)}</strong></div>`).join("")}
+          <div><span>Delivering to</span><strong>${esc(o.city)}, ${esc(o.district)}</strong></div></div>
+      </div>`;
+    }
+
+    $("#trackForm").addEventListener("submit", (e) => { e.preventDefault(); show($("#tNo").value, $("#tPhone").value); });
+    const pre = new URLSearchParams(location.search).get("order");
+    if (pre) {
+      $("#tNo").value = pre;
+      // Orders placed on this device remember the phone number, so we can look them up straight away.
+      const mine = store.get("ag-orders", []).find((x) => x.no === pre.trim().toUpperCase());
+      if (mine && mine.phone) { $("#tPhone").value = mine.phone; show(pre, mine.phone); }
+      else $("#tPhone").focus();
+    }
+  </script>
+  <script src="js/mobile.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Shop All | AuraGlow Cosmetics By Dasi</title>
+  <meta name="description" content="Shop authentic skincare, serums, body care and lip care. Island-wide delivery and Cash on Delivery in Sri Lanka." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='22' fill='none' stroke='%238a9a6a' stroke-width='10' stroke-dasharray='1.1 3.5'/%3E%3Ccircle cx='30' cy='30' r='10' fill='%23c98a6c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#4b5b33" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AuraGlow" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mobile.css" />
+</head>
+<body data-nav="shop">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page" id="crumb">Shop All</span></nav>
+        <h1 id="shopTitle">Shop All</h1>
+        <p id="shopDesc">Authentic skincare and body care from the brands you trust.</p>
+      </div>
+    </section>
+
+    <div class="container section-tight">
+      <div class="shop-layout">
+        <aside class="filters-panel" aria-label="Filters">
+          <div class="filters-head"><h2>Filters</h2><button class="icon-btn" data-filters-close aria-label="Close filters"><svg><use href="#i-close"/></svg></button></div>
+          <div class="filter-group"><h3>Category</h3><div id="fCat"></div></div>
+          <div class="filter-group"><h3>Brand</h3><div id="fBrand"></div></div>
+          <div class="filter-group"><h3>Price (LKR)</h3>
+            <div class="price-inputs">
+              <input class="input" type="number" id="fMin" placeholder="Min" min="0" aria-label="Minimum price" />
+              <span>–</span>
+              <input class="input" type="number" id="fMax" placeholder="Max" min="0" aria-label="Maximum price" />
+            </div>
+          </div>
+          <div class="filter-group"><h3>Availability</h3>
+            <label class="opt"><input type="checkbox" id="fStock" /> In stock only</label>
+          </div>
+          <button class="btn btn-light btn-block" id="clearFilters" style="margin-top:18px">Clear all filters</button>
+        </aside>
+
+        <div>
+          <div class="shop-toolbar">
+            <button class="btn btn-light btn-sm filter-btn" data-filters-open><svg><use href="#i-filter"/></svg> Filters</button>
+            <span class="result-count" id="resultCount"></span>
+            <label>
+              <span class="muted" style="font-size:.9rem;margin-right:6px">Sort by</span>
+              <select id="sort" aria-label="Sort products">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name">Name: A – Z</option>
+              </select>
+            </label>
+          </div>
+          <div class="active-filters" id="activeFilters"></div>
+          <div class="product-grid cols-3" id="shopGrid"></div>
+          <div class="empty-state" id="shopEmpty" hidden>
+            <h3>No products found</h3>
+            <p>Try removing a filter, or message us — we may be able to source it for you.</p>
+            <button class="btn btn-green" id="emptyClear">Clear filters</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/mobile.js"></script>
+</body>
+</html>

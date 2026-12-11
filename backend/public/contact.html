@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Contact Us | AuraGlow Cosmetics By Dasi</title>
+  <meta name="description" content="Contact AuraGlow Cosmetics By Dasi on WhatsApp, phone or email." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='22' fill='none' stroke='%238a9a6a' stroke-width='10' stroke-dasharray='1.1 3.5'/%3E%3Ccircle cx='30' cy='30' r='10' fill='%23c98a6c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#4b5b33" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AuraGlow" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mobile.css" />
+</head>
+<body data-nav="contact">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Contact</span></nav>
+        <h1>We're Here to Help</h1>
+        <p>Questions about a product, your order or your skincare routine? Message us — we usually reply within a few hours.</p>
+      </div>
+    </section>
+
+    <div class="container contact-grid">
+      <div class="contact-cards" id="contactCards"></div>
+      <form class="contact-form" id="contactForm">
+        <h2>Send us a message</h2>
+        <p>Send us a message here and we'll get back to you by phone, WhatsApp or email.</p>
+        <div class="form-grid">
+          <div class="field"><label for="cName">Name <span class="req">*</span></label><input id="cName" required /></div>
+          <div class="field"><label for="cPhone">Phone</label><input id="cPhone" type="tel" /></div>
+          <div class="field full"><label for="cEmail">Email <span class="muted">(optional)</span></label><input id="cEmail" type="email" /></div>
+          <div class="field full"><label for="cTopic">Topic</label>
+            <select id="cTopic"><option>Product question</option><option>Skincare advice</option><option>My order</option><option>Returns &amp; exchanges</option><option>Something else</option></select></div>
+          <div class="field full"><label for="cMsg">Message <span class="req">*</span></label><textarea id="cMsg" required></textarea></div>
+        </div>
+        <input type="text" id="cWebsite" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+        <div class="btn-row" style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-green btn-lg" type="submit" id="cSend"><svg><use href="#i-mail"/></svg> Send message</button>
+          <button class="btn btn-wa btn-lg" type="button" id="cWa"><svg><use href="#i-whatsapp"/></svg> Send via WhatsApp</button>
+        </div>
+        <p class="muted" style="margin-top:12px;font-size:.88rem">Prefer email? Write to <a class="arrow-link" id="mailLink"></a></p>
+      </form>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    $("#contactCards").innerHTML = `
+      <a class="contact-card wa" href="${waLink("Hi AuraGlow!")}" target="_blank" rel="noopener">${icon("whatsapp")}<div><strong>WhatsApp</strong><span>${STORE.phone} · fastest reply</span></div></a>
+      <a class="contact-card" href="tel:${STORE.phone.replace(/\s/g, "")}">${icon("phone")}<div><strong>Call us</strong><span>${STORE.phone}</span></div></a>
+      <a class="contact-card" href="mailto:${STORE.email}">${icon("mail")}<div><strong>Email</strong><span>${STORE.email}</span></div></a>
+      <div class="contact-card">${icon("clock")}<div><strong>Opening hours</strong><span>${STORE.hours}</span></div></div>
+      <div class="contact-card">${icon("pin")}<div><strong>Based in</strong><span>${STORE.location} · delivering island-wide</span></div></div>
+      <a class="contact-card" href="help.html#faq">${icon("chat")}<div><strong>FAQs</strong><span>Quick answers on delivery, payment and returns</span></div></a>`;
+    $("#mailLink").href = "mailto:" + STORE.email; $("#mailLink").textContent = STORE.email;
+    const form = $("#contactForm");
+    $("#cWa").addEventListener("click", () => {
+      if (!form.reportValidity()) return;
+      const text = `Hi AuraGlow! [${$("#cTopic").value}]\n${$("#cMsg").value.trim()}\n— ${$("#cName").value.trim()}${$("#cPhone").value ? " (" + $("#cPhone").value.trim() + ")" : ""}`;
+      window.open(waLink(text), "_blank", "noopener");
+    });
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = $("#cSend"); btn.disabled = true;
+      try {
+        const res = await api("contact", { method: "POST", data: {
+          name: $("#cName").value.trim(), phone: $("#cPhone").value.trim(), email: $("#cEmail").value.trim(),
+          topic: $("#cTopic").value, message: $("#cMsg").value.trim(), website: $("#cWebsite").value,
+        } });
+        form.reset(); toast(`${icon("check")} ${esc(res.message)}`);
+      } catch (err) { toast(esc(err.message)); }
+      btn.disabled = false;
+    });
+  </script>
+  <script src="js/mobile.js"></script>
+</body>
+</html>

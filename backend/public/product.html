@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Product | AuraGlow Cosmetics By Dasi</title>
+  <meta name="description" content="100% authentic skincare with island-wide delivery and Cash on Delivery in Sri Lanka." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='22' fill='none' stroke='%238a9a6a' stroke-width='10' stroke-dasharray='1.1 3.5'/%3E%3Ccircle cx='30' cy='30' r='10' fill='%23c98a6c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#4b5b33" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AuraGlow" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mobile.css" />
+</head>
+<body data-nav="shop">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="crumbs"></nav>
+      <div id="pdp"></div>
+    </div>
+
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="serif-title"><span class="rule"></span><h2>Customer Reviews</h2><span class="rule"></span></div>
+        <div class="reviews-wrap" style="margin-top:30px">
+          <div class="review-summary" id="reviewSummary"></div>
+          <div>
+            <div class="review-list" id="reviewList"></div>
+            <form class="review-form" id="reviewForm">
+              <h3>Write a review</h3>
+              <div class="field">
+                <label>Your rating <span class="req">*</span></label>
+                <div class="star-input" role="radiogroup" aria-label="Rating">
+                  <input type="radio" name="rating" id="r5" value="5" required /><label for="r5" aria-label="5 stars"><svg><use href="#i-star"/></svg></label>
+                  <input type="radio" name="rating" id="r4" value="4" /><label for="r4" aria-label="4 stars"><svg><use href="#i-star"/></svg></label>
+                  <input type="radio" name="rating" id="r3" value="3" /><label for="r3" aria-label="3 stars"><svg><use href="#i-star"/></svg></label>
+                  <input type="radio" name="rating" id="r2" value="2" /><label for="r2" aria-label="2 stars"><svg><use href="#i-star"/></svg></label>
+                  <input type="radio" name="rating" id="r1" value="1" /><label for="r1" aria-label="1 star"><svg><use href="#i-star"/></svg></label>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field"><label for="rvName">Name <span class="req">*</span></label><input id="rvName" required maxlength="40" /></div>
+                <div class="field"><label for="rvTitle">Review title</label><input id="rvTitle" maxlength="60" /></div>
+                <div class="field full"><label for="rvText">Your review <span class="req">*</span></label><textarea id="rvText" required maxlength="600"></textarea></div>
+              </div>
+              <button class="btn btn-green" type="submit" style="justify-self:start">Submit review</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:20px">
+      <div class="container">
+        <div class="serif-title"><span class="rule"></span><h2>You May Also Like</h2><span class="rule"></span></div>
+        <div class="product-grid" id="related" style="margin-top:30px"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/product.js"></script>
+  <script src="js/mobile.js"></script>
+</body>
+</html>
